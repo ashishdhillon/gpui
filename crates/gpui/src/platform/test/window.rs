@@ -390,6 +390,14 @@ impl TestWindow {
         !result.propagate
     }
 
+    #[cfg(test)]
+    pub(crate) fn simulate_window_control_hit_test(&self) -> Option<WindowControlArea> {
+        let mut callback = self.0.lock().hit_test_window_control_callback.take()?;
+        let area = callback();
+        self.0.lock().hit_test_window_control_callback = Some(callback);
+        area
+    }
+
     pub fn external_drag_files(&self) -> Vec<(PathBuf, bool)> {
         self.0.lock().external_drag_files.clone()
     }
